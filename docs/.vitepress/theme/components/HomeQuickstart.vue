@@ -1,44 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { trackEvent } from '../lib/analytics'
+import { ref } from 'vue'
 
 const humanCopied = ref(false)
 const installCopied = ref(false)
 const llmCopied = ref(false)
-const embedFrame = ref<HTMLIFrameElement | null>(null)
-const gameLoadTracked = ref(false)
-const viewportTracked = ref(false)
-
-onMounted(() => {
-  if (typeof IntersectionObserver === 'undefined') {
-    if (!viewportTracked.value) {
-      viewportTracked.value = true
-      trackEvent('pancake_town_in_viewport', {
-        game_name: 'Pancake Kitchen',
-      })
-    }
-    return
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting && !viewportTracked.value) {
-        viewportTracked.value = true
-        trackEvent('pancake_town_in_viewport', {
-          game_name: 'Pancake Kitchen',
-        })
-        observer.disconnect()
-      }
-    },
-    { threshold: 0.5 },
-  )
-
-  if (embedFrame.value) {
-    observer.observe(embedFrame.value)
-  }
-})
-
-const isFauxFullscreen = ref(false)
 
 const humanPrompt = `Run \`npx skills add pancakeswap/pancakeswap-ai\` to install PancakeSwap skills, then help me swap tokens, add liquidity, and farm.`
 
@@ -77,86 +42,6 @@ function copyInstall() {
 
 function copyLLM() {
   copyToClipboard(llmCode, llmCopied)
-}
-
-function trackGameLoad() {
-  if (gameLoadTracked.value) {
-    return
-  }
-
-  gameLoadTracked.value = true
-  trackEvent('pancake_town_embed_loaded', {
-    game_name: 'Pancake Kitchen',
-    embed_src: 'https://kitchen.pancakeswap.ai/',
-  })
-}
-
-function getFullscreenElement(): Element | null {
-  return document.fullscreenElement ?? (document as any).webkitFullscreenElement ?? null
-}
-
-async function requestNativeFullscreen(el: HTMLElement): Promise<boolean> {
-  const rfs =
-    el.requestFullscreen ?? (el as any).webkitRequestFullscreen ?? (el as any).webkitEnterFullscreen
-  if (rfs) {
-    await rfs.call(el)
-    return true
-  }
-  return false
-}
-
-async function exitNativeFullscreen(): Promise<boolean> {
-  const efs = document.exitFullscreen ?? (document as any).webkitExitFullscreen
-  if (efs) {
-    await efs.call(document)
-    return true
-  }
-  return false
-}
-
-function enterFauxFullscreen() {
-  isFauxFullscreen.value = true
-  document.body.style.overflow = 'hidden'
-}
-
-function exitFauxFullscreen() {
-  isFauxFullscreen.value = false
-  document.body.style.overflow = ''
-}
-
-async function toggleFullscreen() {
-  if (typeof document === 'undefined' || !embedFrame.value) {
-    return
-  }
-
-  try {
-    if (isFauxFullscreen.value) {
-      trackEvent('pancake_town_fullscreen_exit', {
-        game_name: 'Pancake Kitchen',
-      })
-      exitFauxFullscreen()
-      return
-    }
-
-    if (getFullscreenElement() === embedFrame.value) {
-      trackEvent('pancake_town_fullscreen_exit', {
-        game_name: 'Pancake Kitchen',
-      })
-      await exitNativeFullscreen()
-      return
-    }
-
-    trackEvent('pancake_town_fullscreen_enter', {
-      game_name: 'Pancake Kitchen',
-    })
-
-    const ok = await requestNativeFullscreen(embedFrame.value)
-    if (!ok) {
-      enterFauxFullscreen()
-    }
-  } catch {
-    enterFauxFullscreen()
-  }
 }
 </script>
 
@@ -208,62 +93,6 @@ async function toggleFullscreen() {
             rel="noopener"
             >View AGENTS.md →</a
           >
-        </div>
-      </div>
-      <div class="qs-embed-card">
-        <div class="qs-card-header">
-          <div class="qs-embed-title">
-            <span class="qs-icon">🥞</span>
-            <h3>Pancake Town</h3>
-          </div>
-          <button
-            class="qs-fullscreen-btn"
-            type="button"
-            aria-label="Toggle fullscreen preview"
-            @click="toggleFullscreen"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-          </button>
-        </div>
-        <div :class="['qs-embed-frame-wrap', { 'qs-faux-fullscreen': isFauxFullscreen }]">
-          <button
-            v-if="isFauxFullscreen"
-            class="qs-faux-close-btn"
-            type="button"
-            aria-label="Exit fullscreen"
-            @click="toggleFullscreen"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M18 6L6 18M6 6l12 12"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-              />
-            </svg>
-          </button>
-          <iframe
-            ref="embedFrame"
-            class="qs-embed-frame"
-            src="https://kitchen.pancakeswap.ai/"
-            title="Pancake Kitchen"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="fullscreen"
-            allowfullscreen
-            @load="trackGameLoad"
-          />
         </div>
       </div>
       <hr class="qs-divider" />
@@ -321,11 +150,6 @@ async function toggleFullscreen() {
   gap: 10px;
 }
 
-.qs-embed-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 
 .qs-icon {
   font-size: 22px;
@@ -420,98 +244,4 @@ async function toggleFullscreen() {
   margin: 48px 0 0;
 }
 
-.qs-embed-card {
-  margin-top: 24px;
-  background: var(--vp-c-bg-elv);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.qs-fullscreen-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.qs-fullscreen-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-}
-
-.qs-fullscreen-btn svg {
-  width: 18px;
-  height: 18px;
-}
-
-.qs-embed-frame-wrap {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--vp-c-bg);
-  aspect-ratio: 16 / 8;
-}
-
-.qs-embed-frame {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-@media (max-width: 768px) {
-  .qs-embed-frame-wrap {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-.qs-embed-frame-wrap.qs-faux-fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  border: 0;
-  border-radius: 0;
-  aspect-ratio: auto;
-  background: #000;
-}
-
-.qs-faux-close-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 10000;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  transition: background 0.15s ease;
-}
-
-.qs-faux-close-btn:hover {
-  background: rgba(0, 0, 0, 0.8);
-}
-
-.qs-faux-close-btn svg {
-  width: 20px;
-  height: 20px;
-}
 </style>

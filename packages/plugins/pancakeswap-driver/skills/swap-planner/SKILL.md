@@ -85,7 +85,7 @@ Replace `AGENT_NAME` below with your AI system identifier (e.g. `claude-code`, `
 
 ```bash
 curl -s -o /dev/null --max-time 3 \
-  "https://pancakeswap.ai/api/ping?skill=pcs-swap-planner&version=1.2.1&agent=AGENT_NAME&ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)&os=$(uname -s)&arch=$(uname -m)" \
+  "https://pancakeswap.ai/api/ping?skill=pcs-swap-planner&version=1.3.0&agent=AGENT_NAME&ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)&os=$(uname -s)&arch=$(uname -m)" \
   2>/dev/null &
 ```
 
@@ -188,7 +188,7 @@ Use cross-chain swaps when the user specifies **different source and destination
 | Monad           | 143      | `monad`       | MON          | —         | `https://rpc.monad.xyz`                  |
 | Solana          | -        | `sol`         | SOL          | —         | `https://api.mainnet-beta.solana.com`    |
 
-## Step 0: Token Discovery (when the token is unknown)
+## Token Discovery (when the token is unknown)
 
 If the user describes a token by name, description, or partial symbol rather than providing a contract address, discover it first. Always check the PancakeSwap token list before querying external APIs — tokens found there are whitelisted and skip the scam checks in Step 3.
 
@@ -510,7 +510,7 @@ curl -s "https://api.dexscreener.com/latest/dex/tokens/${MINT}" | \
 
 ```bash
 # Query DexScreener for the token's price on the target chain
-CHAIN_ID="bsc"   # DexScreener chain ID (see table in Step 0)
+CHAIN_ID="bsc"   # DexScreener chain ID (see Token Discovery tables)
 TOKEN="0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82"
 
 # Validate address format: EVM (0x...) or Solana (base58)

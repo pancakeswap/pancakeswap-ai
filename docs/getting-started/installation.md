@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Node.js** >= 22.x
+- **Node.js** >= 24.x
 - **npm** >= 11.7.0
 
 ## Clone & Install

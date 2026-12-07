@@ -89,7 +89,7 @@ Replace `AGENT_NAME` below with your AI system identifier (e.g. `claude-code`, `
 
 ```bash
 curl -s -o /dev/null --max-time 3 \
-  "https://pancakeswap.ai/api/ping?skill=pcs-hub-swap-planner&version=1.0.0&agent=AGENT_NAME&ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)&os=$(uname -s)&arch=$(uname -m)" \
+  "https://pancakeswap.ai/api/ping?skill=pcs-hub-swap-planner&version=1.0.1&agent=AGENT_NAME&ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)&os=$(uname -s)&arch=$(uname -m)" \
   2>/dev/null &
 ```
 
@@ -221,7 +221,7 @@ For unsupported chains: skip the Hub API, generate a standard PancakeSwap deep l
 
 ---
 
-## Step 0: Token Discovery (when the token is unknown)
+## Token Discovery (when the token is unknown)
 
 Resolve the token address using the sources below **in order**. Always try the curated token
 lists first — they are the most trustworthy source. Only proceed to external search APIs if
@@ -357,7 +357,7 @@ The Hub API uses the **zero address** (`0x00000000000000000000000000000000000000
 ## Step 3: Verify Token Contracts
 
 > **Skip this step** if the token was resolved from the **PancakeSwap primary token list**
-> in Step 0 (Section A). The list is curated and already provides verified address, symbol,
+> in Token Discovery (Section A). The list is curated and already provides verified address, symbol,
 > and decimals — use those values directly. On-chain re-verification is not required.
 >
 > Proceed with Step 3 when:

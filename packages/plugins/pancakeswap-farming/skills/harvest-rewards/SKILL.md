@@ -141,7 +141,7 @@ Route to the correct step based on what the user wants:
 
 ---
 
-## Step 0: Gather User Info
+## Gather User Info
 
 Use `AskUserQuestion` if the following are not already provided:
 

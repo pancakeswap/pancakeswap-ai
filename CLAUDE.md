@@ -91,7 +91,7 @@ npx skills add pancakeswap/pancakeswap-ai --skill harvest-rewards
 
 ### Requirements
 
-- Node.js >= 22.x
+- Node.js >= 24.x
 - npm >= 11.7.0
 
 ### Setup

@@ -66,7 +66,7 @@ User: "Swap 0.1 BNB for USDT"
 ## Testing
 
 ```shell
-# Unit tests (31 tests — helpers, slippage math, address validation)
+# Unit tests (51 tests — helpers, slippage math, address validation)
 npm test
 
 # LLM evals (requires ANTHROPIC_API_KEY)
@@ -83,7 +83,7 @@ npx promptfoo view                    # browse results in browser
 
 ### Requirements
 
-- Node.js >= 22.x
+- Node.js >= 24.x
 - npm >= 11.7.0
 
 ### Setup

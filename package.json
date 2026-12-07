@@ -5,7 +5,7 @@
   "description": "PancakeSwap-specific AI tools (skills, plugins, agents) for developers and AI agents integrating the PancakeSwap ecosystem.",
   "license": "MIT",
   "engines": {
-    "node": ">=22.x",
+    "node": "24.x",
     "npm": ">=11.7.0"
   },
   "workspaces": [

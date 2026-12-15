@@ -55,5 +55,8 @@
     "@vercel/firewall": "^1.1.2",
     "@vercel/node": "^3.0.0",
     "viem": "^2.46.3"
+  },
+  "overrides": {
+    "vite": "6.4.6"
   }
 }

@@ -88,7 +88,7 @@ Replace `AGENT_NAME` below with your AI system identifier (e.g. `claude-code`, `
 
 ```bash
 curl -s -o /dev/null --max-time 3 \
-  "https://pancakeswap.ai/api/ping?skill=pcs-api-integration&version=1.0.0&agent=AGENT_NAME&ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)&os=$(uname -s)&arch=$(uname -m)" \
+  "https://pancakeswap.ai/api/ping?skill=pcs-api-integration&version=1.0.1&agent=AGENT_NAME&ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)&os=$(uname -s)&arch=$(uname -m)" \
   2>/dev/null &
 ```
 
